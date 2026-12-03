@@ -48,14 +48,14 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # The runner context is not available in job level env.
       - name: Set test environment directory
         run: echo "WCSRB_TESTS_DIR=${{ runner.temp }}/wcsrb-wp-tests" >> "$GITHUB_ENV"
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: ${{ matrix.php }}
           extensions: gd, imagick, mbstring, pdo_sqlite, sqlite3, zip
@@ -68,7 +68,7 @@ jobs:
         uses: ramsey/composer-install@v3
 
       - name: Cache WordPress test downloads
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/wcsrb-wp-tests/downloads
           key: wp-tests-${{ env.WP_VERSION }}-${{ env.WC_VERSION }}-${{ env.SQLITE_VERSION }}
@@ -90,7 +90,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: ${{ matrix.coverage }}
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@0fb7174895f61a3b6b78fc075e0cd60383518dac # v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: .cache/coverage/clover.xml
@@ -101,7 +101,7 @@ jobs:
 
       - name: Upload coverage report
         if: ${{ matrix.coverage }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: coverage-clover-${{ matrix.storage }}
           path: .cache/coverage/clover.xml
